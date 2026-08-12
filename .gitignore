@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+
+# Local env files — never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
