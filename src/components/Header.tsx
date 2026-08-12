@@ -4,9 +4,11 @@ import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import { isCompletedToday } from '../services/streakEngine';
 // Imported rather than referenced by absolute path so Vite rewrites the URL
-// with the configured base. A literal "/icon.jpg" resolves against the domain
-// root, which 404s on project Pages sites served from a subpath.
-import iconUrl from '../assets/icon.jpg';
+// with the configured base. A literal "/icon-128.png" resolves against the
+// domain root, which 404s on project Pages sites served from a subpath.
+// Sized at 128px for a 44px render target (3x DPR); the 1024px original was
+// 423 KB shipped to draw a thumbnail.
+import iconUrl from '../assets/icon-128.png';
 
 interface HeaderProps {
   onOpenNewActivity: () => void;

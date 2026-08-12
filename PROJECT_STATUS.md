@@ -70,6 +70,15 @@ Habit streak & time tracking dashboard. React 18 + TypeScript + Vite + Tailwind,
 - [x] **`resetAllData` no longer calls `localStorage.clear()`** — it was wiping the user's saved Firebase config along with app data.
 - [x] `.gitignore` added (`node_modules`, `dist`, `.env`).
 
+### Deployment & assets (2026-08-12)
+- [x] **Live at [almarsoomi.github.io/Streaky](https://almarsoomi.github.io/Streaky/)**, deployed by GitHub Actions on every push to `main` (tests run before publish).
+- [x] **Fixed blank-page deploy.** Pages was serving the repo root, so the browser received the source `index.html` pointing at raw `/src/main.tsx`. Now builds and publishes `dist/`.
+- [x] **Fixed subpath asset URLs.** Vite `base` is set to `/Streaky/` for Pages builds, gated on `GITHUB_PAGES` so local dev still serves from `/`.
+- [x] **Fixed broken header logo** — it used a literal `/icon.png`, which resolved against the domain root and 404'd. Now imported so Vite rewrites and fingerprints the URL.
+- [x] **Corrected mislabeled images.** `icon.png` / `logo.png` were JPEG data with a `.png` extension, and the favicon declared a contradicting MIME type.
+- [x] **Cut image payload from ~1.5 MB to 12 KB.** The header icon was a 1024×1024, 423 KB image rendered at 44 px; it is now a 128 px PNG (8.6 KB) with a 64 px favicon (3.4 KB). Both unused `logo` copies were removed.
+- [x] **Cut JS bundle from 1,485 KB to 577 KB** (gzip 315 KB → 148 KB) by replacing `import * as LucideIcons` with an explicit icon map — the namespace import was bundling lucide's full ~1,500-icon catalogue.
+
 ### Tests
 - [x] Vitest configured
 - [x] 27 tests on the streak engine — date maths, month/year/leap-year boundaries, streak derivation, toggle round-trips, reconciliation, ID uniqueness
@@ -88,7 +97,7 @@ Habit streak & time tracking dashboard. React 18 + TypeScript + Vite + Tailwind,
 ### Medium — robustness & performance
 - [ ] **Memoise the context value.** The provider passes a fresh object literal with no `useMemo` and no `useCallback` on handlers, so every timer tick re-renders the whole tree. Fine at 5 activities, janky at 50. Splitting the fast-changing timer into its own context would help further.
 - [ ] **No undo for `deleteActivity`** — it drops the activity plus all its time and completion logs. Worth a confirm step or soft-delete; the `archived` field already exists on the type but is unused.
-- [ ] **Bundle is 1.49 MB** (315 KB gzipped), over Vite's warning threshold. Main causes: `import * as LucideIcons` in `IconRenderer` defeats tree-shaking for ~24 used icons, and the two PNGs in `src/assets/` total ~770 KB.
+- [ ] **Bundle is 577 KB** (148 KB gzipped), still over Vite's 500 KB warning threshold. Firebase is the bulk of what remains; code-splitting the auth path behind a dynamic `import()` would take the initial load well under it.
 - [ ] **Modals lack focus traps and Escape-to-close.** Six modals share the pattern — worth extracting one accessible `Modal` wrapper.
 - [ ] **Short sessions vanish silently.** Stopping under 10 seconds discards the session with no feedback.
 
