@@ -3,6 +3,10 @@ import { Plus, Sun, Moon, BarChart3, Settings, ShieldCheck, Clock } from 'lucide
 import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import { isCompletedToday } from '../services/streakEngine';
+// Imported rather than referenced by absolute path so Vite rewrites the URL
+// with the configured base. A literal "/icon.jpg" resolves against the domain
+// root, which 404s on project Pages sites served from a subpath.
+import iconUrl from '../assets/icon.jpg';
 
 interface HeaderProps {
   onOpenNewActivity: () => void;
@@ -40,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="relative group flex items-center justify-center">
             <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-emerald-500 to-orange-500 rounded-xl sm:rounded-2xl blur-[2px] opacity-70 group-hover:opacity-100 transition duration-300"></div>
             <img
-              src="/icon.png"
+              src={iconUrl}
               alt="Streaky Icon"
               className="relative w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl object-cover border border-white/20 shadow-md shadow-cyan-500/20"
             />
